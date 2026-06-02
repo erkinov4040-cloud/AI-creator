@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KinetiX — AI Video Analysis</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="noise-overlay"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-k">K</span>INETI<span class="logo-x">X</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="ai-tools.html" class="nav-link active">AI Video Tools</a></li>
+        <li><a href="creator-toolkit.html" class="nav-link">Creator Toolkit</a></li>
+      </ul>
+      <a href="creator-toolkit.html" class="nav-cta">Creator Toolkit</a>
+      <button class="hamburger" id="hamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="ai-tools.html">AI Video Tools</a>
+      <a href="creator-toolkit.html">Creator Toolkit</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="hero-bg">
+      <div class="grid-lines"></div>
+      <div class="orb orb-1"></div>
+    </div>
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="section-tag reveal">AI VIDEO TOOLS</span>
+        <h1 class="page-title reveal">Form & Energy<br><em>Analysis</em></h1>
+        <p class="page-sub reveal">Upload your training video and let our AI dissect your technique, biomechanics, and explosive power — like having a world-class coach in your pocket.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN TOOL -->
+  <section class="tool-section">
+    <div class="container">
+      <div class="tool-layout">
+
+        <!-- LEFT: Upload Panel -->
+        <div class="tool-panel upload-panel">
+          <div class="panel-header">
+            <div class="panel-dot blue"></div>
+            <span class="panel-title">Upload Video</span>
+          </div>
+
+          <!-- Sport Selector -->
+          <div class="form-group">
+            <label class="form-label">Sport / Discipline</label>
+            <div class="select-grid" id="sportGrid">
+              <button class="sport-btn active" data-sport="Boxing">🥊 Boxing</button>
+              <button class="sport-btn" data-sport="Calisthenics">💪 Calisthenics</button>
+              <button class="sport-btn" data-sport="Weightlifting">🏋️ Weightlifting</button>
+              <button class="sport-btn" data-sport="Gymnastics">🤸 Gymnastics</button>
+              <button class="sport-btn" data-sport="Football">⚽ Football</button>
+              <button class="sport-btn" data-sport="Athletics">🏃 Athletics</button>
+            </div>
+          </div>
+
+          <!-- Drop Zone -->
+          <div class="form-group">
+            <label class="form-label">Video File</label>
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone-inner">
+                <div class="drop-icon">
+                  <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M24 8v24M14 18l10-10 10 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 36h32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <p class="drop-text">Drop your video here</p>
+                <p class="drop-sub">MP4, MOV, AVI — up to 500MB</p>
+                <label class="btn-ghost small" for="fileInput">Browse Files</label>
+                <input type="file" id="fileInput" accept="video/*" hidden />
+              </div>
+            </div>
+            <div class="file-preview" id="filePreview"></div>
+          </div>
+
+          <!-- Athlete Description -->
+          <div class="form-group">
+            <label class="form-label">Describe What to Analyze <span class="optional">(optional)</span></label>
+            <textarea id="athleteDesc" class="form-textarea" placeholder="e.g. 'Check my jab mechanics and footwork timing' or 'Analyze my muscle-up form and explosive power output'..." rows="3"></textarea>
+          </div>
+
+          <!-- Analysis Depth -->
+          <div class="form-group">
+            <label class="form-label">Analysis Depth</label>
+            <div class="depth-selector" id="depthSelector">
+              <button class="depth-btn active" data-depth="Quick">Quick Scan</button>
+              <button class="depth-btn" data-depth="Standard">Standard</button>
+              <button class="depth-btn" data-depth="Deep">Deep Dive</button>
+            </div>
+          </div>
+
+          <button class="btn-primary full-width" id="analyzeBtn">
+            <span>Analyze Performance</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- RIGHT: Results Panel -->
+        <div class="tool-panel results-panel" id="resultsPanel">
+          <div class="panel-header">
+            <div class="panel-dot red"></div>
+            <span class="panel-title">Analysis Report</span>
+            <div class="panel-status" id="panelStatus">Waiting...</div>
+          </div>
+
+          <!-- Idle State -->
+          <div class="results-idle" id="resultsIdle">
+            <div class="idle-icon">
+              <svg viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="36" stroke="var(--blue)" stroke-width="1" stroke-dasharray="4 6"/>
+                <circle cx="40" cy="40" r="20" stroke="var(--blue)" stroke-width="1" opacity="0.4"/>
+                <circle cx="40" cy="40" r="4" fill="var(--blue)" opacity="0.6"/>
+                <path d="M40 16v8M40 56v8M16 40h8M56 40h8" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p>Upload a video and hit<br><strong>Analyze Performance</strong> to begin.</p>
+          </div>
+
+          <!-- Loading State -->
+          <div class="results-loading" id="resultsLoading" style="display:none">
+            <div class="loading-ring"></div>
+            <p id="loadingText">Initializing AI model...</p>
+            <div class="loading-bar-wrap">
+              <div class="loading-bar" id="loadingBar"></div>
+            </div>
+          </div>
+
+          <!-- Results Output -->
+          <div class="results-output" id="resultsOutput" style="display:none">
+            <div class="score-row" id="scoreRow"></div>
+            <div class="report-body" id="reportBody"></div>
+            <button class="btn-ghost small" id="copyReportBtn">Copy Report</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO CARDS -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon blue">⚡</div>
+          <h4>Biomechanics Engine</h4>
+          <p>Detects joint angles, power transfer, and explosive velocity across every frame of your footage.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon red">🎯</div>
+          <h4>Technique Scoring</h4>
+          <p>Benchmarks your form against elite athlete data to give you a precise 0–100 technique score.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon blue">📈</div>
+          <h4>Progress Tracking</h4>
+          <p>Analyze multiple clips over time and track your technique improvements week by week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-k">K</span>INETI<span class="logo-x">X</span>
+          </a>
+          <p>AI-powered performance analysis for the next generation of athletes.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <span class="footer-col-title">Platform</span>
+            <a href="index.html">Home</a>
+            <a href="ai-tools.html">AI Video Tools</a>
+            <a href="creator-toolkit.html">Creator Toolkit</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 KinetiX. All rights reserved.</span>
+        <span class="footer-mono">BUILT WITH AI POWER</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="ai-tools.js"></script>
+</body>
+</html>

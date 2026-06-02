@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KinetiX — Unleash Your Athletic Edge</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ░░ CURSOR ░░ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- ░░ NOISE OVERLAY ░░ -->
+  <div class="noise-overlay"></div>
+
+  <!-- ░░ NAV ░░ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-k">K</span>INETI<span class="logo-x">X</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="ai-tools.html" class="nav-link">AI Video Tools</a></li>
+        <li><a href="creator-toolkit.html" class="nav-link">Creator Toolkit</a></li>
+      </ul>
+      <a href="ai-tools.html" class="nav-cta">Get Started</a>
+      <button class="hamburger" id="hamburger" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="ai-tools.html">AI Video Tools</a>
+      <a href="creator-toolkit.html">Creator Toolkit</a>
+    </div>
+  </nav>
+
+  <!-- ░░ HERO ░░ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="grid-lines"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="scanline"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag reveal">
+        <span class="dot"></span>
+        <span>AI-Powered Athletic Intelligence</span>
+      </div>
+      <h1 class="hero-title reveal">
+        <span class="line-wrap"><span class="line">BREAK</span></span>
+        <span class="line-wrap"><span class="line accent-line">EVERY</span></span>
+        <span class="line-wrap"><span class="line">LIMIT</span></span>
+      </h1>
+      <p class="hero-sub reveal">
+        Analyze your form. Create viral content. Dominate your sport.<br>
+        KinetiX uses cutting-edge AI to take you from athlete to icon.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="ai-tools.html" class="btn-primary">
+          <span>Analyze My Performance</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="creator-toolkit.html" class="btn-ghost">
+          <span>Creator Toolkit</span>
+        </a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <span class="stat-num" data-target="12000">0</span><span class="stat-unit">+</span>
+          <span class="stat-label">Athletes Analyzed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="98">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">Form Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="340">0</span><span class="stat-unit">+</span>
+          <span class="stat-label">Viral Titles Generated</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ░░ MARQUEE STRIP ░░ -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>CALISTHENICS</span><span class="sep">✦</span>
+      <span>BOXING</span><span class="sep">✦</span>
+      <span>FORM ANALYSIS</span><span class="sep">✦</span>
+      <span>AI POWERED</span><span class="sep">✦</span>
+      <span>VIRAL CONTENT</span><span class="sep">✦</span>
+      <span>STREET SLANG</span><span class="sep">✦</span>
+      <span>MUSCLE SCIENCE</span><span class="sep">✦</span>
+      <span>CALISTHENICS</span><span class="sep">✦</span>
+      <span>BOXING</span><span class="sep">✦</span>
+      <span>FORM ANALYSIS</span><span class="sep">✦</span>
+      <span>AI POWERED</span><span class="sep">✦</span>
+      <span>VIRAL CONTENT</span><span class="sep">✦</span>
+      <span>STREET SLANG</span><span class="sep">✦</span>
+      <span>MUSCLE SCIENCE</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ░░ FEATURES ░░ -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">WHAT WE DO</span>
+        <h2 class="section-title">Two Weapons.<br><em>One Platform.</em></h2>
+      </div>
+      <div class="features-grid">
+
+        <a href="ai-tools.html" class="feature-card card-blue">
+          <div class="card-accent-bar"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M16 24l5 5 11-11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="24" cy="12" r="2" fill="currentColor"/>
+              <circle cx="36" cy="24" r="2" fill="currentColor"/>
+              <circle cx="24" cy="36" r="2" fill="currentColor"/>
+              <circle cx="12" cy="24" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="card-num">01</span>
+          <h3>AI Video Analysis</h3>
+          <p>Upload your calisthenics, boxing, or any sports clip. Our AI dissects your form, power transfer, and technique — then delivers a detailed performance breakdown.</p>
+          <div class="card-tags">
+            <span>Form Check</span>
+            <span>Energy Analysis</span>
+            <span>Technique Score</span>
+          </div>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+
+        <a href="creator-toolkit.html" class="feature-card card-red">
+          <div class="card-accent-bar"></div>
+          <div class="card-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="10" width="32" height="28" rx="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M20 20l8 4-8 4V20z" fill="currentColor"/>
+              <path d="M14 38l4-4M34 38l-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="card-num">02</span>
+          <h3>Creator Toolkit</h3>
+          <p>Built for YouTube & TikTok athletes. Generate algorithm-crushing titles, fire descriptions, and global street-slang captions that make your content impossible to scroll past.</p>
+          <div class="card-tags">
+            <span>Viral Titles</span>
+            <span>Street Slang</span>
+            <span>Hook Generator</span>
+          </div>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ HOW IT WORKS ░░ -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">THE PROCESS</span>
+        <h2 class="section-title">Three Steps to<br><em>Domination.</em></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step reveal-up">
+          <div class="step-number">01</div>
+          <div class="step-line"></div>
+          <h4>Upload Your Content</h4>
+          <p>Drop your training video or describe your content for the creator tools. No size limits. No format restrictions.</p>
+        </div>
+        <div class="step reveal-up" style="--delay:0.15s">
+          <div class="step-number">02</div>
+          <div class="step-line"></div>
+          <h4>AI Does the Heavy Lifting</h4>
+          <p>Our model analyzes biomechanics, energy output, or content strategy — depending on the tool you choose.</p>
+        </div>
+        <div class="step reveal-up" style="--delay:0.3s">
+          <div class="step-number">03</div>
+          <div class="step-line"></div>
+          <h4>Get Actionable Results</h4>
+          <p>Receive detailed form reports, scoring breakdowns, viral titles, and caption packs ready to post.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ SPORTS STRIP ░░ -->
+  <section class="sports-strip">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-tag">SUPPORTED DISCIPLINES</span>
+        <h2 class="section-title">Your Sport.<br><em>Your Rules.</em></h2>
+      </div>
+      <div class="sports-grid">
+        <div class="sport-item reveal-up">
+          <div class="sport-icon">🥊</div>
+          <span>Boxing</span>
+        </div>
+        <div class="sport-item reveal-up" style="--delay:0.1s">
+          <div class="sport-icon">💪</div>
+          <span>Calisthenics</span>
+        </div>
+        <div class="sport-item reveal-up" style="--delay:0.2s">
+          <div class="sport-icon">🏋️</div>
+          <span>Weightlifting</span>
+        </div>
+        <div class="sport-item reveal-up" style="--delay:0.3s">
+          <div class="sport-icon">🤸</div>
+          <span>Gymnastics</span>
+        </div>
+        <div class="sport-item reveal-up" style="--delay:0.4s">
+          <div class="sport-icon">⚽</div>
+          <span>Football</span>
+        </div>
+        <div class="sport-item reveal-up" style="--delay:0.5s">
+          <div class="sport-icon">🏃</div>
+          <span>Athletics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ CTA BANNER ░░ -->
+  <section class="cta-banner">
+    <div class="cta-bg">
+      <div class="orb orb-cta"></div>
+    </div>
+    <div class="container">
+      <div class="cta-inner">
+        <span class="section-tag">START NOW</span>
+        <h2 class="cta-title">Ready to Level Up?</h2>
+        <p>Join thousands of athletes using AI to train smarter and create harder.</p>
+        <div class="cta-buttons">
+          <a href="ai-tools.html" class="btn-primary">
+            <span>Analyze My Performance</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="creator-toolkit.html" class="btn-ghost">
+            <span>Grow My Channel</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-k">K</span>INETI<span class="logo-x">X</span>
+          </a>
+          <p>AI-powered performance analysis and creator tools for the next generation of athletes.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <span class="footer-col-title">Platform</span>
+            <a href="index.html">Home</a>
+            <a href="ai-tools.html">AI Video Tools</a>
+            <a href="creator-toolkit.html">Creator Toolkit</a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-col-title">Disciplines</span>
+            <a href="#">Boxing</a>
+            <a href="#">Calisthenics</a>
+            <a href="#">Weightlifting</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 KinetiX. All rights reserved.</span>
+        <span class="footer-mono">BUILT WITH AI POWER</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
